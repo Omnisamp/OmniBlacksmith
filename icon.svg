@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="64" fill="#291812"/>
-  <rect x="0" y="380" width="512" height="132" fill="#FB923C"/>
-  <text x="256" y="264" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="196" font-weight="700" fill="#FFF7ED">BS</text>
-  <text x="256" y="462" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="4" fill="#291812">BLACKSMITH</text>
-</svg>
