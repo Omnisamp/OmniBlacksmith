@@ -1,0 +1,31 @@
+name: OmniBlacksmith
+version: ${version}
+main: com.salyvn.omniblacksmith.OmniBlacksmithPlugin
+bootstrapper: com.salyvn.omniblacksmith.OmniBlacksmithBootstrap
+api-version: "1.21"
+author: SalyVn
+description: Modular Paper and Folia RPG gear progression suite uniting star-force forging, gemstone socketing and fusion, item appraisal, armor set bonuses, and soulbinding.
+folia-supported: true
+
+dependencies:
+  server:
+    MMOItems:
+      load: BEFORE
+      required: false
+    MythicLib:
+      load: BEFORE
+      required: false
+    Vault:
+      load: BEFORE
+      required: false
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+
+permissions:
+  omniblacksmith.use:
+    description: Open the Artisan Station Hub and use forging, gem, appraisal, set, and soulbind stations
+    default: true
+  omniblacksmith.admin:
+    description: Manage OmniBlacksmith modules, give demo gear, toggle features, and reload configuration
+    default: op

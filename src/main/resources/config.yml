@@ -1,0 +1,464 @@
+modules:
+  star-forge: true
+  gem-sockets: true
+  gem-fusion: true
+  item-identify: true
+  set-bonuses: true
+  soulbind: true
+
+update-checker:
+  enabled: true
+  notify-ops-on-join: true
+  modrinth-slug: "omniblacksmith"
+  spigot-resource-id: 0
+
+star-forge:
+  max-level: 15
+  attack-per-level: 0.75
+  armor-per-level: 0.45
+  lore-line: "&6Star-Force: &e+%level% &7(Bonus: +%bonus%)"
+  success-sound: "block.anvil.use"
+  fail-sound: "entity.item.break"
+  destroy-sound: "entity.generic.explode"
+  protection-scroll:
+    material: "ENCHANTED_BOOK"
+    name: "&bProtection Scroll"
+    lore:
+      - "&7Prevents Star-Force downgrade and"
+      - "&7destruction on a failed enhancement."
+      - "&8Place in the Forge Safeguard slot."
+  odds:
+    "1": { success: 0.95, downgrade: 0.00, destroy: 0.00 }
+    "2": { success: 0.90, downgrade: 0.00, destroy: 0.00 }
+    "3": { success: 0.85, downgrade: 0.00, destroy: 0.00 }
+    "4": { success: 0.80, downgrade: 0.00, destroy: 0.00 }
+    "5": { success: 0.75, downgrade: 0.05, destroy: 0.00 }
+    "6": { success: 0.68, downgrade: 0.12, destroy: 0.00 }
+    "7": { success: 0.62, downgrade: 0.18, destroy: 0.00 }
+    "8": { success: 0.55, downgrade: 0.25, destroy: 0.02 }
+    "9": { success: 0.48, downgrade: 0.30, destroy: 0.04 }
+    "10": { success: 0.42, downgrade: 0.34, destroy: 0.06 }
+    "11": { success: 0.36, downgrade: 0.38, destroy: 0.08 }
+    "12": { success: 0.30, downgrade: 0.40, destroy: 0.10 }
+    "13": { success: 0.24, downgrade: 0.42, destroy: 0.14 }
+    "14": { success: 0.18, downgrade: 0.45, destroy: 0.18 }
+    "15": { success: 0.12, downgrade: 0.48, destroy: 0.22 }
+
+gem-sockets:
+  max-sockets: 3
+  max-gem-tier: 5
+  fusion-success-base: 0.85
+  fusion-success-decay: 0.12
+  socket-sound: "block.amethyst_block.chime"
+  fusion-sound: "block.enchantment_table.use"
+  fail-sound: "entity.villager.no"
+  socket-header-lore: "&dGem Sockets (%used%/%max%):"
+  socket-entry-lore: " &7- %color%%gem% Tier %tier% &8(+%bonus% %stat%)"
+  gem-lore:
+    - "&7Tier: &f%tier% / %max_tier%"
+    - "&7Bonus: &a+%bonus% %stat%"
+    - "&8Socket into gear or fuse two identical gems."
+  gems:
+    RUBY:
+      display-name: "Ruby"
+      color: "&c"
+      material: "RED_DYE"
+      attribute: "ATTACK_DAMAGE"
+      stat-label: "Attack Damage"
+      base-bonus: 1.0
+      per-tier-bonus: 0.6
+    SAPPHIRE:
+      display-name: "Sapphire"
+      color: "&9"
+      material: "BLUE_DYE"
+      attribute: "MAX_HEALTH"
+      stat-label: "Max Health"
+      base-bonus: 2.0
+      per-tier-bonus: 1.2
+    EMERALD:
+      display-name: "Emerald"
+      color: "&a"
+      material: "EMERALD"
+      attribute: "ARMOR"
+      stat-label: "Armor"
+      base-bonus: 1.0
+      per-tier-bonus: 0.5
+    TOPAZ:
+      display-name: "Topaz"
+      color: "&e"
+      material: "GOLD_NUGGET"
+      attribute: "MOVEMENT_SPEED"
+      stat-label: "Move Speed"
+      base-bonus: 0.015
+      per-tier-bonus: 0.008
+    ONYX:
+      display-name: "Onyx"
+      color: "&8"
+      material: "COAL"
+      attribute: "KNOCKBACK_RESISTANCE"
+      stat-label: "Knockback Resist"
+      base-bonus: 0.05
+      per-tier-bonus: 0.03
+
+item-identify:
+  appraise-sound: "entity.player.levelup"
+  unidentified-item:
+    material: "BOOK"
+    name: "&7Unidentified Relic Gear"
+    lore:
+      - "&7Right-click or bring to the Appraisal Station"
+      - "&7to reveal rarity and combat stats."
+  rarity-lore-line: "&7Appraised Rarity: %color%%rarity% &8(+%bonus% %stat%)"
+  base-materials:
+    - "IRON_SWORD"
+    - "DIAMOND_SWORD"
+    - "NETHERITE_SWORD"
+    - "DIAMOND_AXE"
+    - "DIAMOND_CHESTPLATE"
+    - "NETHERITE_CHESTPLATE"
+  rarities:
+    COMMON:
+      weight: 42
+      display: "Common"
+      color: "&f"
+      stat-min: 0.5
+      stat-max: 1.2
+      prefixes: ["Worn", "Tempered", "Sturdy"]
+    UNCOMMON:
+      weight: 26
+      display: "Uncommon"
+      color: "&a"
+      stat-min: 1.2
+      stat-max: 2.2
+      prefixes: ["Fine", "Honed", "Polished"]
+    RARE:
+      weight: 16
+      display: "Rare"
+      color: "&9"
+      stat-min: 2.2
+      stat-max: 3.4
+      prefixes: ["Runed", "Vanguard", "Arcane"]
+    EPIC:
+      weight: 10
+      display: "Epic"
+      color: "&5"
+      stat-min: 3.4
+      stat-max: 4.8
+      prefixes: ["Crowned", "Stormforged", "Dread"]
+    LEGENDARY:
+      weight: 5
+      display: "Legendary"
+      color: "&6"
+      stat-min: 4.8
+      stat-max: 6.5
+      prefixes: ["Solar", "Aegis", "Sovereign"]
+    MYTHIC:
+      weight: 1
+      display: "Mythic"
+      color: "&d"
+      stat-min: 6.5
+      stat-max: 9.0
+      prefixes: ["Celestial", "Eternal", "Primordial"]
+
+set-bonuses:
+  refresh-interval-ticks: 40
+  lore-line: "&6Set Piece: %color%%set%"
+  sets:
+    sunforged_vanguard:
+      display-name: "Sunforged Vanguard"
+      color: "&6"
+      icon: "NETHERITE_CHESTPLATE"
+      pieces:
+        - { material: "NETHERITE_HELMET", name: "&6Sunforged Helm" }
+        - { material: "NETHERITE_CHESTPLATE", name: "&6Sunforged Cuirass" }
+        - { material: "NETHERITE_LEGGINGS", name: "&6Sunforged Greaves" }
+        - { material: "NETHERITE_SWORD", name: "&6Sunforged Claymore" }
+      two-piece:
+        description: "+4.0 Max Health, Fire Resistance I"
+        max-health: 4.0
+        attack-damage: 0.0
+        armor: 0.0
+        movement-speed: 0.0
+        potion: "FIRE_RESISTANCE"
+        potion-amplifier: 0
+      four-piece:
+        description: "+3.5 Attack Damage, +2.0 Armor, Resistance I"
+        max-health: 0.0
+        attack-damage: 3.5
+        armor: 2.0
+        movement-speed: 0.0
+        potion: "RESISTANCE"
+        potion-amplifier: 0
+    shadowstalker:
+      display-name: "Shadowstalker"
+      color: "&5"
+      icon: "LEATHER_CHESTPLATE"
+      pieces:
+        - { material: "LEATHER_HELMET", name: "&5Shadowstalker Cowl" }
+        - { material: "LEATHER_CHESTPLATE", name: "&5Shadowstalker Jerkin" }
+        - { material: "LEATHER_LEGGINGS", name: "&5Shadowstalker Trousers" }
+        - { material: "DIAMOND_SWORD", name: "&5Shadowstalker Fang" }
+      two-piece:
+        description: "+0.02 Move Speed, Night Vision I"
+        max-health: 0.0
+        attack-damage: 0.0
+        armor: 0.0
+        movement-speed: 0.02
+        potion: "NIGHT_VISION"
+        potion-amplifier: 0
+      four-piece:
+        description: "+4.0 Attack Damage, Speed I"
+        max-health: 0.0
+        attack-damage: 4.0
+        armor: 0.0
+        movement-speed: 0.015
+        potion: "SPEED"
+        potion-amplifier: 0
+
+soulbind:
+  keep-on-death: true
+  block-other-pickup: true
+  block-other-use: true
+  lore-line: "&3Soulbound to: &b%owner%"
+  altar-sound: "block.beacon.activate"
+
+gui:
+  filler-material: "GRAY_STAINED_GLASS_PANE"
+  accent-material: "BLACK_STAINED_GLASS_PANE"
+  state-enabled: "&aENABLED"
+  state-disabled: "&cDISABLED"
+  hub:
+    title: "&8OmniBlacksmith - Artisan Hub"
+    size: 27
+    buttons:
+      star-forge:
+        slot: 10
+        material: "ANVIL"
+        name: "&6Star-Force Forge"
+        lore:
+          - "&7Enhance gear from +0 to +15 with"
+          - "&7scaling stats and safeguard scrolls."
+          - "&8Status: %state%"
+      gem-station:
+        slot: 12
+        material: "AMETHYST_CLUSTER"
+        name: "&dGem Socket and Fusion"
+        lore:
+          - "&7Socket RPG gemstones into gear or"
+          - "&7fuse two matching gems up a tier."
+          - "&8Sockets: %socket_state% &7| &8Fusion: %fusion_state%"
+      identify-station:
+        slot: 14
+        material: "SPYGLASS"
+        name: "&bItem Appraisal"
+        lore:
+          - "&7Reveal rarity tiers and rolled stats"
+          - "&7on unidentified gear drops."
+          - "&8Status: %state%"
+      set-inspector:
+        slot: 16
+        material: "NETHERITE_CHESTPLATE"
+        name: "&eSet Bonus Inspector"
+        lore:
+          - "&7Inspect equipped set pieces and"
+          - "&7active 2-piece and 4-piece bonuses."
+          - "&8Status: %state%"
+      soulbind-altar:
+        slot: 22
+        material: "SOUL_LANTERN"
+        name: "&3Soulbind Altar"
+        lore:
+          - "&7Bind gear to your soul for keep-on-death"
+          - "&7and anti-theft ownership protection."
+          - "&8Status: %state%"
+      admin-shortcut:
+        slot: 26
+        material: "COMPARATOR"
+        name: "&cAdmin Control Panel"
+        lore:
+          - "&7Toggle modules, mint demo items,"
+          - "&7and reload OmniBlacksmith."
+      close:
+        slot: 18
+        material: "BARRIER"
+        name: "&cClose"
+        lore:
+          - "&7Close this menu."
+  forge-station:
+    title: "&8Star-Force Forge"
+    size: 27
+    gear-slot: 11
+    scroll-slot: 13
+    action-slot: 15
+    back-slot: 22
+    action-material: "ANVIL"
+    action-name: "&6Enhance Placed Gear"
+    action-lore:
+      - "&7Place weapon or armor in the left slot."
+      - "&7Optional: place Protection Scroll in center."
+      - "&eClick to attempt Star-Force upgrade."
+    back-material: "ARROW"
+    back-name: "&7Back to Artisan Hub"
+  gem-station:
+    title: "&8Gem Socket and Fusion"
+    size: 27
+    left-slot: 10
+    right-slot: 12
+    socket-action-slot: 14
+    fuse-action-slot: 16
+    back-slot: 22
+    socket-material: "SMITHING_TABLE"
+    socket-name: "&dSocket Gem into Gear"
+    socket-lore:
+      - "&7Left slot: Weapon or Armor"
+      - "&7Right slot: RPG Gemstone"
+      - "&eClick to socket gem."
+    fuse-material: "EXPERIENCE_BOTTLE"
+    fuse-name: "&bFuse Two Identical Gems"
+    fuse-lore:
+      - "&7Place two identical Tier-N gems"
+      - "&7in the left and right slots."
+      - "&eClick to attempt Tier-(N+1) fusion."
+    back-material: "ARROW"
+    back-name: "&7Back to Artisan Hub"
+  identify-station:
+    title: "&8Item Appraisal Station"
+    size: 27
+    input-slot: 11
+    action-slot: 15
+    back-slot: 22
+    action-material: "SPYGLASS"
+    action-name: "&bAppraise Relic"
+    action-lore:
+      - "&7Place an Unidentified Gear item"
+      - "&7in the left slot, then click here."
+    back-material: "ARROW"
+    back-name: "&7Back to Artisan Hub"
+  set-inspector:
+    title: "&8Set Bonus Inspector"
+    size: 27
+    set-slots: [11, 15]
+    back-slot: 22
+    back-material: "ARROW"
+    back-name: "&7Back to Artisan Hub"
+  soulbind-altar:
+    title: "&8Soulbind Altar"
+    size: 27
+    input-slot: 11
+    action-slot: 15
+    back-slot: 22
+    action-material: "SOUL_LANTERN"
+    action-name: "&3Soulbind Item"
+    action-lore:
+      - "&7Place any gear in the left slot"
+      - "&7and click to bind it to your UUID."
+    back-material: "ARROW"
+    back-name: "&7Back to Artisan Hub"
+  admin:
+    title: "&8OmniBlacksmith - Admin Panel"
+    size: 36
+    modules:
+      star-forge:
+        slot: 10
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&6Module: Star-Force Forge"
+        lore: ["&7Status: %state%", "&eClick to toggle."]
+      gem-sockets:
+        slot: 11
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&dModule: Gem Sockets"
+        lore: ["&7Status: %state%", "&eClick to toggle."]
+      gem-fusion:
+        slot: 12
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&bModule: Gem Fusion"
+        lore: ["&7Status: %state%", "&eClick to toggle."]
+      item-identify:
+        slot: 14
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&eModule: Item Appraisal"
+        lore: ["&7Status: %state%", "&eClick to toggle."]
+      set-bonuses:
+        slot: 15
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&aModule: Set Bonuses"
+        lore: ["&7Status: %state%", "&eClick to toggle."]
+      soulbind:
+        slot: 16
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&3Module: Soulbind"
+        lore: ["&7Status: %state%", "&eClick to toggle."]
+    demo-unidentified:
+      slot: 20
+      material: "BOOK"
+      name: "&bGive Demo Unidentified Blade"
+      lore: ["&7Grants an Unidentified Gear relic."]
+    demo-gems:
+      slot: 21
+      material: "RED_DYE"
+      name: "&dGive Demo Gems (2x Ruby T1)"
+      lore: ["&7Grants two Tier-1 Rubies for socketing or fusion."]
+    demo-scroll:
+      slot: 22
+      material: "ENCHANTED_BOOK"
+      name: "&9Give Protection Scroll"
+      lore: ["&7Grants a Star-Force Protection Scroll."]
+    demo-set:
+      slot: 23
+      material: "NETHERITE_CHESTPLATE"
+      name: "&6Give Sunforged Vanguard Set"
+      lore: ["&7Grants 4 Sunforged Vanguard set pieces."]
+    reload:
+      slot: 25
+      material: "LIME_CONCRETE"
+      name: "&aReload Configuration"
+      lore: ["&7Reloads config.yml and refreshes set bonuses."]
+    back:
+      slot: 31
+      material: "ARROW"
+      name: "&7Back to Artisan Hub"
+      lore: ["&7Return to player station hub."]
+
+messages:
+  prefix: "&8[&6OmniBlacksmith&8] &r"
+  player-only: "&cOnly players can run this command."
+  no-permission: "&cYou do not have permission for that action."
+  reloaded: "&aConfiguration reloaded."
+  module-disabled: "&cModule &e%module% &cis currently disabled."
+  module-toggled: "&7Module &f%module% &7is now %state%&7."
+  unknown-module: "&cUnknown module: &e%module%&c."
+  unknown-item: "&cUnknown demo item type: &e%item%&c."
+  demo-given: "&aGranted demo item: &f%item%&a."
+  version-info: "&7Running &fOmniBlacksmith v%current% &7(Latest: &e%latest%&7)."
+  update-available: "&eA new OmniBlacksmith update is available: &f%latest% &7(current: %current%)."
+  forge-invalid-item: "&cPlace a valid weapon or armor piece to enhance."
+  forge-max-level: "&eThis item is already at maximum Star-Force (+%max%)."
+  forge-success: "&aStar-Force succeeded! Gear upgraded to &e+%level%&a."
+  forge-protected: "&bEnhancement failed, but your Protection Scroll prevented loss at +%level%."
+  forge-fail-keep: "&eEnhancement failed, but your gear stayed at +%level%."
+  forge-downgrade: "&cEnhancement failed! Gear downgraded to +%level%."
+  forge-destroyed: "&4Enhancement failed critically and destroyed the item."
+  gem-invalid-target: "&cPlace a valid weapon or armor piece in the left slot."
+  gem-invalid-gem: "&cPlace a valid OmniBlacksmith gemstone in the right slot."
+  gem-sockets-full: "&cThis item already has maximum sockets (%max%)."
+  gem-socket-success: "&aSocketed %color%%gem% Tier %tier% &ainto your gear."
+  gem-fuse-invalid: "&cPlace two identical gemstones of the same tier to fuse."
+  gem-fuse-max: "&eThose gemstones are already at maximum Tier %max%."
+  gem-fuse-success: "&aGem fusion succeeded! Created %color%%gem% Tier %tier%&a."
+  gem-fuse-fail: "&cGem fusion failed and consumed the catalyst gemstones."
+  identify-invalid: "&cPlace or hold an Unidentified Gear item to appraise."
+  identify-success: "&aAppraised %color%%rarity% &f%item% &7(+%bonus% %stat%)."
+  soulbind-invalid: "&cHold or place a valid item to soulbind."
+  soulbind-already: "&eThis item is already soulbound to &f%owner%&e."
+  soulbind-success: "&3Item soulbound to &b%owner%&3."
+  soulbind-blocked: "&cThat item is soulbound to &f%owner% &cand cannot be used."
+  soulbind-restored: "&3Restored &b%count% &3soulbound item(s) after respawn."
+  sets-header: "&6Active Equipment Sets:"
+  sets-none: "&7No set bonuses currently active."
+  sets-entry: "&7- %color%%set% &f(%pieces%/4) &8[%bonus%]"
